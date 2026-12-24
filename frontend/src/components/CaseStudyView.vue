@@ -6,11 +6,13 @@ import type { Finding, FindingContext } from '../report'
 import { downloadAnalysisReport } from '../report'
 import { exportJson } from '../store'
 import { chartColors } from '../theme'
+import HypothesisBoard from './HypothesisBoard.vue'
 
 interface Collection { items:Finding[];source_sha256:string;analysis_version:string;scope:string }
 const emit=defineEmits<{explore:[context:FindingContext];inspect:[context:FindingContext,id:string]}>()
 const collection=ref<Collection>(),overview=ref<Overview>(),communications=ref<Message[]>([])
 const busy=ref(true),error=ref(''),readerOpen=ref(false)
+const desk=ref<'actions'|'identity'>('actions')
 const stageIndex=ref(0),selectedId=ref('Event_Communication_331'),lens=ref('all'),question=ref('nadia')
 const timeline=ref<SVGSVGElement>(),graph=ref<SVGSVGElement>(),graphHost=ref<HTMLElement>(),closeReaderButton=ref<HTMLButtonElement>()
 const dimensions=ref({width:1000,height:490})
@@ -55,6 +57,15 @@ const placement:Record<string,{x:number;y:number;lines:string[]}>={
   'Mako':{x:.72,y:.91,lines:['Mako']},
   'Sentinel':{x:.93,y:.91,lines:['Sentinel']},
 }
+// Entity types from the eight cited messages in the official graph.
+const personIcon='M -7 7 Q -7 1 0 1 Q 7 1 7 7 M 0 -1 A 3.5 3.5 0 1 0 0 -8 A 3.5 3.5 0 1 0 0 -1'
+const organizationIcon='M -8 -2 L 0 -7 L 8 -2 Z M -6 0 V 5 M 0 0 V 5 M 6 0 V 5 M -8 7 H 8'
+const vesselIcon='M -8 1 H 8 L 5 6 H -4 Z M -4 0 V -4 H 3 L 5 0'
+const entityIcons:Record<string,string>={
+  'Nadia Conti':personIcon,'Liam Thorne':personIcon,'V. Miesel Shipping':organizationIcon,
+  'Oceanus City Council':organizationIcon,'Haacklee Harbor':'M 0 8 Q -10 -2 -5 -6 Q 0 -10 5 -6 Q 10 -2 0 8 Z M 0 -2 a 1.5 1.5 0 1 0 .1 0',
+  Neptune:vesselIcon,Remora:vesselIcon,Mako:vesselIcon,Sentinel:vesselIcon,
+}
 const nodes=computed(()=>[...new Set(finding.value?.evidence.flatMap(m=>[m.sender,m.receiver])||[])].map((id,i)=>{
   const p=placement[id]||{x:.1+(i%5)*.18,y:.12+Math.floor(i/5)*.18,lines:[id]}
   const active=finding.value?.evidence.some(m=>sourceStage(m.id)===stageIndex.value&&(m.sender===id||m.receiver===id))
@@ -65,7 +76,7 @@ const links=computed(()=>finding.value?.evidence.map(m=>{
   const dx=to.x-from.x,dy=to.y-from.y,length=Math.max(1,Math.hypot(dx,dy)),ux=dx/length,uy=dy/length
   const bend=m.id.endsWith('_529')||m.id.endsWith('_535')?40:0
   const cx=(from.x+to.x)/2-uy*bend,cy=(from.y+to.y)/2+ux*bend
-  const startR=from.central?30:13,endR=to.central?36:19
+  const startR=from.central?30:17,endR=to.central?36:22
   const path=`M ${from.x+ux*startR} ${from.y+uy*startR} Q ${cx} ${cy} ${to.x-ux*endR} ${to.y-uy*endR}`
   const active=sourceStage(m.id)===stageIndex.value,counter=isCounter(m.id),dim=lens.value!=='all'&&(lens.value==='counter')!==counter
   const color=active&&!dim?(counter?chartColors.gold:chartColors.blue):chartColors.edge
@@ -110,9 +121,16 @@ onMounted(load)
     <div v-if="busy" class="case-loading" role="status"><span class="loading-orbit"></span><h2>正在连接人物与原文</h2><p>读取调查阶段、引用通信与时间记录…</p></div>
     <div v-else-if="error" class="case-loading" role="alert"><h2>调查材料暂时无法读取</h2><p>{{error}}</p><button @click="load">重新读取调查材料</button></div>
     <template v-else-if="finding&&overview">
-      <section class="case-desk" :class="{'reader-is-open':readerOpen}" aria-label="Nadia 通信调查画布">
+      <nav class="desk-switch" aria-label="案件调查视图">
+        <strong>Nemo Reef 调查</strong>
+        <button :aria-pressed="desk==='actions'" @click="desk='actions'">Nadia 行动追踪</button>
+        <button :aria-pressed="desk==='identity'" @click="desk='identity'">Boss 身份假设</button>
+        <time>2040.10.01 — 10.14</time>
+      </nav>
+      <KeepAlive><HypothesisBoard v-if="desk==='identity'"/></KeepAlive>
+      <section v-show="desk==='actions'" class="case-desk" :class="{'reader-is-open':readerOpen}" aria-label="Nadia 通信调查画布">
         <aside class="case-rail">
-          <div class="rail-intro"><h1>Nadia Conti</h1><p>取消通道之后，<br>协调如何继续？</p></div>
+          <div class="rail-intro"><h1>Nadia Conti</h1></div>
           <nav class="case-stage-nav" aria-label="调查阶段">
             <button v-for="(row,index) in finding.stages" :key="row.date" :aria-pressed="stageIndex===index" :data-testid="`case-stage-${index}`" @click="chooseStage(index)"><time>{{row.date.slice(5).replace('-','.')}}</time><span><strong>{{stageNames[index]}}</strong></span><i aria-hidden="true">›</i></button>
           </nav>
@@ -120,18 +138,24 @@ onMounted(load)
           <div class="rail-bottom"><div><button @click="exportCase('html')" data-testid="case-export-html">导出 HTML <span aria-hidden="true">↓</span></button><button @click="exportCase('json')" data-testid="case-export-json">JSON <span aria-hidden="true">↓</span></button></div><a href="#case-analysis">阅读完整分析 <span aria-hidden="true">↓</span></a></div>
         </aside>
         <div class="case-canvas">
-          <header class="canvas-heading"><div><h2>{{stageNames[stageIndex]}}<span>{{stage?.date.slice(5).replace('-',' / ')}}</span></h2></div><div class="canvas-counts"><span><b>{{overview.communications}}</b> 全期通信</span><span><b>8</b> 引用原文</span></div></header>
+          <header class="canvas-heading"><div><h2><time>{{stage?.date.slice(5).replace('-','.')}}</time>{{stageNames[stageIndex]}}</h2></div><div class="canvas-counts"><span><b>{{overview.communications}}</b> 全期通信</span><span><b>{{finding.evidence.length}}</b> 引用原文</span></div></header>
           <div class="canvas-tools"><div class="case-lenses" aria-label="证据阅读视角"><button v-for="item in [{id:'all',name:'全部引用'},{id:'support',name:'支持线索'},{id:'counter',name:'竞争解释'}]" :key="item.id" :aria-pressed="lens===item.id" @click="changeLens(item.id)">{{item.name}}</button></div></div>
           <div ref="graphHost" class="case-graph-host">
             <svg ref="graph" class="case-relation-graph" :viewBox="`0 0 ${dimensions.width} ${dimensions.height}`" role="group" aria-label="八条引用的有向通信关系，实线为支持线索，虚线为竞争解释" font-family="Segoe UI, Microsoft YaHei, sans-serif">
               <defs><marker v-for="(color,name) in {support:chartColors.blue,counter:chartColors.gold,context:chartColors.edge}" :key="name" :id="`case-arrow-${name}`" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 1 1 L 9 5 L 1 9" fill="none" :stroke="color" stroke-width="1.4"/></marker></defs>
-              <rect width="100%" height="100%" :fill="chartColors.canvas"/>
+              <defs><pattern id="case-grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#839ab9" fill-opacity=".30"/></pattern></defs>
+              <rect width="100%" height="100%" :fill="chartColors.canvas"/><rect width="100%" height="100%" fill="url(#case-grid)"/>
               <g v-for="edge in links" :key="edge.id" class="case-mark" role="button" tabindex="0" :aria-label="`${sourceLabel(edge.id)} ${shortId(edge.id)}，${message(edge.id)?.sender} 发给 ${message(edge.id)?.receiver}`" :aria-pressed="selectedId===edge.id&&readerOpen" :data-source="edge.id" :data-stage="sourceStage(edge.id)" :data-sender="message(edge.id)?.sender" :data-receiver="message(edge.id)?.receiver" @click="chooseSource(edge.id,$event)" @keydown.enter.prevent="chooseSource(edge.id,$event)" @keydown.space.prevent="chooseSource(edge.id,$event)">
                 <path :d="edge.path" stroke="transparent" stroke-width="26" fill="none"/>
                 <path class="relation-line" :d="edge.path" :stroke="edge.color" :stroke-width="selectedId===edge.id?2.3:1.4" :stroke-opacity="edge.dim?.24:edge.active?1:.55" :stroke-dasharray="edge.counter?'6 5':undefined" :marker-end="`url(#case-arrow-${edge.marker})`" fill="none"/>
                 <g :transform="`translate(${edge.cx},${edge.cy-(edge.cross?17:0)})`"><rect class="edge-label" x="-57" y="-13" width="114" height="26" rx="5" :fill="edge.active?chartColors.panel:chartColors.canvas" :stroke="edge.active?edge.color:'#BCCBD3'" :stroke-opacity="edge.active?.55:.35"/><text y="4" text-anchor="middle" :fill="edge.active&&!edge.dim?chartColors.ink:chartColors.muted" font-size="12.5">{{actionLabel(edge.id)}}</text></g>
               </g>
-              <g v-for="node in nodes" :key="node.id" :transform="`translate(${node.x},${node.y})`" class="case-person"><circle v-if="node.central" r="43" fill="#B9CDF4" fill-opacity=".3"/><circle :r="node.central?28:10" :fill="node.central?chartColors.panel:node.active?chartColors.blue:chartColors.edge" :stroke="node.central||node.active?chartColors.blue:chartColors.edge" :stroke-width="node.central?2:1.5"/><path v-if="node.central" d="M -11 10 Q -11 1 0 1 Q 11 1 11 10 M 0 -2 A 5 5 0 1 0 0 -12 A 5 5 0 1 0 0 -2" fill="none" :stroke="chartColors.blue" stroke-width="1.8" stroke-linecap="round"/><text v-for="(line,i) in node.lines" :key="line" :y="(node.central?-52:32)+i*18" text-anchor="middle" :font-size="node.central?22:14" :font-weight="node.central?600:500" :fill="node.central||node.active?chartColors.ink:chartColors.muted">{{line}}</text></g>
+              <g v-for="node in nodes" :key="node.id" :transform="`translate(${node.x},${node.y})`" class="case-person">
+                <circle v-if="node.central" r="38" fill="#c5d6f1" stroke="#abc2e4"/>
+                <circle :r="node.central?28:15" :fill="node.central?'#244984':node.active?'#ffffff':'#eaf1fc'" :stroke="node.active?'#4068a3':'#9db1cb'" stroke-width="1.5"/>
+                <path :d="entityIcons[node.id]" :transform="node.central?'scale(1.75)':undefined" fill="none" :stroke="node.central?'white':node.active?'#244984':'#5c7697'" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+                <text v-for="(line,i) in node.lines" :key="line" :y="(node.central?-52:33)+i*18" text-anchor="middle" :font-size="node.central?22:14" :font-weight="node.central||node.active?650:500" :fill="node.central||node.active?chartColors.ink:chartColors.muted">{{line}}</text>
+              </g>
               
             </svg>
           </div>
@@ -143,7 +167,7 @@ onMounted(load)
           <div class="reader-content"><template v-if="selected"><div class="source-heading"><div class="source-meta"><span :class="{counter:isCounter(selected.id)}">{{isCounter(selected.id)?'◇ 竞争解释':'● 支持线索'}}</span><span>{{shortId(selected.id)}}</span></div><h2>{{note?.label}}</h2></div><div v-if="note" class="source-reading"><blockquote>“{{note.excerpt}}”</blockquote><p>{{note.reading}}</p></div><details open class="case-original"><summary>英文原文 · 完整通信</summary><p>{{selected.content}}</p></details><details class="source-details"><summary>通信信息与来源</summary><time>{{selected.timestamp}}</time><p class="source-provenance">{{selected.id}}<br>{{selected.evidence_ids.length}} 条关联证据 · {{selected.sender==='Nadia Conti'||selected.receiver==='Nadia Conti'?'Nadia 直接参与通信':'关联主体的交叉引用'}}</p><div class="case-participants"><span>{{selected.sender}}</span><span aria-hidden="true">↓</span><span>{{selected.receiver}}</span></div></details><button class="case-inspect" @click="emit('inspect',context(finding),selected.id)" data-testid="case-inspect">检查原始关系与来源 <span aria-hidden="true">↗</span></button></template><div v-else class="reader-empty"><h2>这一阶段，继续寻找另一侧证据。</h2><p>{{stage?.gap}}</p><button @click="changeLens('all')">查看全部引用</button></div></div>
         </aside>
       </section>
-      <div id="case-analysis" class="case-analysis">
+      <div v-show="desk==='actions'" id="case-analysis" class="case-analysis">
         <section class="case-conclusion"><div><h2>Nadia 的协调，<br>贯穿四个阶段。</h2><p>{{finding.claim}}</p></div><div class="conclusion-details"><div><strong>文件处置与对外说明</strong><p>10 月 5 日，Nadia 向 Harbor 要求取消通道、销毁文件；四分钟后，她向 Council 解释旅游项目的时间冲突。</p></div><div><strong>报酬与巡逻安排</strong><p>10 月 8 日，Nadia 提出双倍报酬；Liam 回复称已调整巡逻，确认次日晚间会面，并要求携带约定报酬。</p></div><div><strong>作业推进与批准请求</strong><p>10 月 12 日，Nadia 建议加速并转移作业；14 日，Remora 向她汇报准备进度，并请求水下照明的最终批准。</p></div></div></section>
         <section class="case-questions"><h2>四个调查问题</h2><nav aria-label="调查问题"><button v-for="q in questions" :key="q.id" :aria-pressed="question===q.id" @click="question=q.id" :data-testid="`case-question-${q.id}`"><span>{{q.number}}</span>{{q.title}}</button></nav><template v-if="activeQuestion"><h3>{{activeQuestion.title}}</h3><p>{{activeQuestion.claim}}</p><table v-if="question==='rhythm'" class="rhythm-comparison"><thead><tr><th>主体</th><th>第 1 周</th><th>第 2 周</th><th>参与通信中位时间</th></tr></thead><tbody><tr v-for="row in changes" :key="row.entity"><th>{{row.entity}}</th><td>{{row.first_count}} 条</td><td>{{row.second_count}} 条</td><td>{{row.first_median}} → {{row.second_median}}</td></tr></tbody></table><ol><li v-for="step in activeQuestion.reasoning_steps" :key="step.observation"><strong>{{step.observation}}</strong><p>{{step.interpretation}}</p><div><button v-for="id in step.message_ids" :key="id" class="link" @click="emit('inspect',context(activeQuestion),id)">{{shortId(id)}} ↗</button></div></li></ol><button class="case-primary" @click="emit('explore',context(activeQuestion))" data-testid="case-explore">进入对应分析工具 ↗</button></template></section>
       </div>

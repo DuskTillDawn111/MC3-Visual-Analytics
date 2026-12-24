@@ -2,7 +2,22 @@
 
 暗潮寻踪是基于 IEEE VAST Challenge 2025 Mini-Challenge 3 官方数据的可视分析工作台，用于探索通信模式、群体联系、化名线索与人物活动。系统将关系图、时间视图和原文证据联动，支持从分析发现回到具体通信、事件及关系记录。
 
-项目采用 Vue 前端与 FastAPI 后端，支持本地运行及 HTML / JSON 分析档案导出。首页以 Nadia Conti 的四阶段调查为入口，完整分析见 [四题分析](docs/ANALYSIS_STORY.md)，实现与验收记录见 [项目验收](docs/FINAL_PROJECT_AUDIT.md)。
+项目采用 Vue 前端与 FastAPI 后端，支持本地运行及 HTML / JSON 分析档案导出。启动本地服务后，打开[四页调查界面](http://127.0.0.1:8000/guided)。[原版星图](http://127.0.0.1:8000/sky)与[原分析工作台](http://127.0.0.1:8000/desk)有独立入口。详见[四题答案与数据图](docs/investigation/ANSWERS.md)和[工作台使用指南](docs/investigation/LAB_GUIDE.md)。
+
+## 四页调查界面
+
+1. **案件调查**。按四个日期回放 Nadia 的关键通信，点击箭头对读原文。行动双时轴区分发送时间与正文提及的时间。
+2. **通信星图**。滚轮缩放，放大后拖动平移。点选两名主体查找时序路径，框选亮星或按住 Shift 点选可追踪一组主体。时间滑块控制累计范围，时段分布与群体主题沿用所选通信，点击色块核对对应原文。
+3. **化名推演**。分别切换 Sam 和 Kelly 两组映射，核对 #443 的照片与 #446 的上报。选中两组后，四条通信之间的衔接从 0/3 变为 3/3。进入身份编织复查其他案例，或通过信息接力和 Boss 假设检验其他解释。
+4. **调查结论**。依次查阅四问的图表、分析和原文编号。全局证据检索覆盖 584 条通信。工具菜单提供笔记、快照、引文 JSON 与四题案卷 HTML。
+
+**试验身份合并**。在星图选择「合并推演」，将一颗星拖到另一颗星上，也可以依次点选。系统枚举外部联系人发给署名 A、署名 B 再向外发出的通信，以及反向的情况。只计十分钟内严格先后、正文不同的通信对。金色虚线表示假设下的时序衔接。点选一对检查内容是否相关，同时核对合并后会成为自环的直接互发记录。原始通信保持各自署名。
+
+**分支回查**。打开「调查路径」返回先前的选择，再尝试另一组假设，用「对比」查看记录差异、衔接与冲突数。撤销和重做支持 Ctrl+Z、Ctrl+Y。用「工具 → 保存快照」在当前浏览器保存路径和笔记，恢复时使用同一服务地址。
+
+在项目根目录执行 `& .\.venv\Scripts\python.exe -m scripts.preview_constellation` 可单独启动 [8145 预览入口](http://127.0.0.1:8145/)。完成前端构建后，在 frontend 目录运行 `node tests/guided-preview.mjs` 和 `node tests/atlas.mjs`，分别验证四页流程和星图交互。验证主服务时将环境变量 `MC3_PREVIEW_URL` 设为 `http://127.0.0.1:8000/guided`。
+
+[实验与对照](docs/research/IDENTITY_EXPERIMENT.md) · [视觉与运行核验](docs/research/IDENTITY_VISUAL_REVIEW.md) · [独立复核协议](docs/investigation/VALIDATION_PROTOCOL.md) · [研究资料](docs/research/LITERATURE_REVIEW.md)
 
 ## 功能概括
 

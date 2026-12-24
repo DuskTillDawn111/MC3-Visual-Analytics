@@ -1,5 +1,12 @@
 # API 合约与实际样例
 
+## 调查实验室
+
+- `GET /api/investigation`：固定全期数据。`source` 为原压缩包 SHA-256；`rows` 为 584 条通信，保留原始收发端、原文和证据目标，附带 `flags`、`signals`、`times`、`copies`、地点、对象和许可。`times[].day` 可空，表示正文日期待核。`counts` 中各类标记可以重叠。
+- `days` 按日期提供 `first`、`internal`（按 `groups` 顺序）和 `bridges`；`groups[].topics` 的索引对应 `terms`。`weeks` 为按周独立重算的分组。`briefs` 的 `points[].ids` 与案例 `ids` 使用通信节点的数字后缀；`rankings[].periods` 依次为全期、前周、后周的同类候选，`direct` 保留完整消息 ID。
+- `cases[].variants` 列出合法映射，`mask` 第 i 位对应 `pairs[i]`，0 表示原始端点。`links` 为相邻列的衔接布尔值，`changed` 为新增衔接的零基位置，`conflicts` 为新增自环的通信编号，`daily` 为逐日新增通信对，日期与 `days` 同序。
+- `GET /api/conversations?minutes=10`：时间窗为 1 到 30 的整数，默认 10，越界返回 422。数组项 `a`、`b` 为通信数字编号，`minutes` 为实际分钟差，`shared` 最多五个共同词项，`similarity` 为正文余弦，`linked` 标记端点连续，`question` 标记问号后接无问号，`score` 为综合分。10 分钟内 1,551 对，30 分钟内 3,131 对。详见[口径与对照](research/IDENTITY_EXPERIMENT.md)。
+
 ## 2026-10-28 调查档案
 
 `/api/findings` 的分析版本更新为 `review-2026-10-28`。每题增加 `reasoning_steps`（observation、interpretation、message_ids）；节奏题 statistics 增加 `entity_changes`，按两周分组计算参与通信数、中位时刻与完整源 ID；Nadia 增加 `source_notes`，含原文 ID、短标题、逐字 excerpt 和作者 reading。后台测试核对摘句与原始正文、时段计数和来源引用。

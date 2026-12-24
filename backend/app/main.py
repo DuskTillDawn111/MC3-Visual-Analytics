@@ -3,7 +3,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException, Query, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from .data import dataset as d, ROOT
 from .queries import heatmap, overview
@@ -12,8 +12,10 @@ from .events import timeline, anomalies
 from .aliases import aliases, DEFAULT_WEIGHTS, person_vessel_roles, period_profiles
 from .topics import topics
 from .findings import findings
+from .investigation import router as investigation_router
 
 app = FastAPI(title='暗潮寻踪 MC3', version='1.0.0', description='Auditable visual analytics for official MC3 records')
+app.include_router(investigation_router)
 app.add_middleware(CORSMiddleware, allow_origins=['http://127.0.0.1:5173', 'http://localhost:5173'],
                    allow_methods=['GET'], allow_headers=['*'])
 
@@ -155,6 +157,24 @@ def evidence(node_id: str):
     if node_id not in d.nodes:
         raise HTTPException(404, 'Node not found')
     return d.evidence(node_id)
+
+
+@app.get('/guided', include_in_schema=False)
+def guided():
+    return FileResponse(ROOT / 'docs/prototypes/guided/index.html', headers={'Cache-Control': 'no-store'})
+
+
+@app.get('/sky', include_in_schema=False)
+def original_sky():
+    return FileResponse(ROOT / 'docs/prototypes/star-map/index.html')
+
+
+@app.get('/desk', include_in_schema=False)
+def analysis():
+    index = ROOT / 'frontend/dist/index.html'
+    if not index.is_file():
+        raise HTTPException(503, '请先在 frontend 目录执行 npm run build')
+    return FileResponse(index, headers={'Cache-Control': 'no-cache'})
 
 
 # Same-origin local production entry; development still uses Vite's /api proxy.

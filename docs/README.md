@@ -1,5 +1,11 @@
 # 文档导航
 
+## 调查实验室
+
+- [四题答案与数据图](investigation/ANSWERS.md) · [案例与替代解释](investigation/IDENTITY_CASES.md) · [操作和数据复现](investigation/LAB_GUIDE.md)
+- [同类系统比较](research/COMPETITOR_REVIEW.md) · [研究索引](research/LITERATURE_REVIEW.md) · [设计与验收矩阵](research/INNOVATION_MATRIX.md)
+- [身份对照与分群实验](research/IDENTITY_EXPERIMENT.md) · [视觉与运行评审](research/IDENTITY_VISUAL_REVIEW.md) · [独立复核协议](investigation/VALIDATION_PROTOCOL.md)
+
 ## 使用与开发
 
 | 文档 | 内容 |

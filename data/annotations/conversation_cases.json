@@ -1,0 +1,9 @@
+[
+  {"name":"易碎货箱与照片","ids":[441,442,443,446],"pairs":[["Sam","The Intern"],["Kelly","The Lookout"]],"summary":"08:06 报告易碎货箱，随后出现索要照片、拍到照片和向 Mrs. Money 汇报三个动作。#446 把照片归于 Lookout，#443 的发送方为 Kelly。","alternative":"同伴共享照片也能解释转述。可跨日对照望远镜、许可签字和水下麦克风。"},
+  {"name":"许可签字接力","ids":[365,366,367,368,369,370,371,372,373],"pairs":[["Sam","The Intern"],["Kelly","The Lookout"]],"summary":"前四条从离港转到财务安排。#369 要求查签字人，#370 向 Kelly 询问，#371 给出 Jensen，#372 和 #373 逐级回报。","alternative":"前四条虽首尾相接，话题发生变化。重点对读后五条中的许可、签字人和通道。"},
+  {"name":"观鸟与新望远镜","ids":[1,2,3],"pairs":[["Sam","The Intern"],["Kelly","The Lookout"]],"summary":"#2 问时间并提到新望远镜，#3 回答早上七点并提醒带新望远镜。两个端点同时切换。","alternative":"同一场集体观鸟也会共享时间和装备信息。"},
+  {"name":"水下麦克风","ids":[859,860,862,864,866],"pairs":[["Sam","The Intern"],["Kelly","The Lookout"],["Mrs. Money","The Accountant"]],"summary":"#862 观察到水下麦克风，#864 与 #866 相继提到同一设备。#866 与 #867 正文相同，端点不同。","alternative":"公开可见的部署也可能被多人独立观察。最后一对映射专用于检验替代路径。"},
+  {"name":"西南设备转移","ids":[795,796,846,847],"pairs":[["Liam Thorne","The Middleman"],["Nadia Conti","Boss"]],"summary":"#795 Nadia 要求 Liam 转移设备并于 21:00 见面。三分钟后 #796 转述 Boss 清场要求。#847 Nadia 称将于 21:00 见 Middleman。","alternative":"共同指令链也能同步行动。#846 是船运公司追问文件，#847 同时回应文件和调度。"},
+  {"name":"管理层会面","ids":[727,728,730],"pairs":[["Elise","Mrs. Money"],["Elise","The Accountant"]],"summary":"Elise 请求会面，船运公司在 #728 提议次日 10 点。下一分钟 Mrs. Money 告诉 Intern 她将在相同时间见管理层。","alternative":"多人可以出席同一场会议。用两种互斥映射对读 #724 与 #726 的财务线。"},
+  {"name":"对照 · 一条通信两件事","ids":[159,160,161,162],"pairs":[["Sam","The Intern"],["Kelly","The Lookout"]],"summary":"#159 同时提到鱼鹰筑巢和保护船活动。#160 只转述了后者，#161–162 将观察发展为巡逻调查任务。","alternative":"The Intern 也可能亲眼见到保护船。#160 特意提及 Lookout 刚刚报告的内容，支持消息在两人之间传递。"}
+]

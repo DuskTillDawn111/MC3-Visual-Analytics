@@ -6,6 +6,7 @@ import { filters, reset, selection, selectEntity, exportJson, canUndo, undoFilte
 import { captureReportViews, downloadAnalysisReport } from './report'
 import type { FindingContext } from './report'
 import FindingsPanel from './components/FindingsPanel.vue'
+import InvestigationLab from './components/InvestigationLab.vue'
 import CaseStudyView from './components/CaseStudyView.vue'
 import TemporalView from './components/TemporalView.vue'
 import NetworkView from './components/NetworkView.vue'
@@ -27,6 +28,7 @@ const viewOptions=computed(()=>workspace.value==='patterns'
 function switchView(id:string){focus.value=id}
 watch(focus,async()=>{await nextTick();plotScroll.value?.scrollTo({top:0})})
 const findingsOpen=ref(false),activeFinding=ref<FindingContext>()
+const labOpened=ref(false)
 const workspace=ref('case'), readerCollapsed=ref(false), evidenceId=ref(''), selectedEdge=ref<GraphEdge>(), qualityOpen=ref(false)
 const evidenceFocus=ref(0)
 const searchInput=ref(''), revision=ref(0), resetKey=ref(0)
@@ -86,7 +88,7 @@ onMounted(async()=>{try{entities.value=await get<Entity[]>('entities')}catch(e){
 </script>
 
 <template>
-  <div class="workbench" :class="{'case-mode':workspace==='case'}"><main>
+  <div class="workbench" :class="{'case-mode':workspace==='case'||workspace==='lab'}"><main>
     <header class="masthead">
       <div class="identity"><svg class="brand-mark" viewBox="0 0 28 28" aria-hidden="true"><path d="M 3 8 C 9 1 19 1 25 8 M 3 15 C 9 8 19 8 25 15 M 3 22 C 9 15 19 15 25 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><h1>暗潮寻踪</h1></div>
       <nav class="workspace-tabs" aria-label="分析工作区">
@@ -94,10 +96,12 @@ onMounted(async()=>{try{entities.value=await get<Entity[]>('entities')}catch(e){
         <button :class="{active:workspace==='patterns'}" @click="workspace='patterns'" data-testid="workspace-patterns">通信模式</button>
         <button :class="{active:workspace==='groups'}" @click="workspace='groups'" data-testid="workspace-groups">群体与主题</button>
         <button :class="{active:workspace==='investigation'}" @click="workspace='investigation'" data-testid="workspace-investigation">身份与事件调查</button>
+        <button :class="{active:workspace==='lab'}" @click="labOpened=true;workspace='lab';findingsOpen=false" data-testid="workspace-lab">调查实验室</button>
       </nav>
       <div v-if="workspace==='case'" class="header-meta"><button @click="workspace='patterns'">探索全部通信 ↗</button></div>
-      <div v-else class="header-meta"><button :aria-expanded="findingsOpen" @click="findingsOpen=!findingsOpen">分析发现</button><button :disabled="!reportReady||exporting" @click="download('json')">导出证据</button><button class="primary-action" :disabled="!reportReady||exporting" @click="download('html')">↓ 导出报告</button></div>
+      <div v-else-if="workspace!=='lab'" class="header-meta"><button :aria-expanded="findingsOpen" @click="findingsOpen=!findingsOpen">分析发现</button><button :disabled="!reportReady||exporting" @click="download('json')">导出证据</button><button class="primary-action" :disabled="!reportReady||exporting" @click="download('html')">↓ 导出报告</button></div>
     </header>
+    <InvestigationLab v-if="labOpened" v-show="workspace==='lab'" @inspect="clear();workspace='investigation';openEvidence($event)"/>
     <CaseStudyView v-show="workspace==='case'" @explore="restoreFinding" @inspect="inspectCase"/>
     <FindingsPanel :open="findingsOpen&&workspace!=='case'" @close="findingsOpen=false" @select="restoreFinding" @evidence="findingsOpen=false;openEvidence($event)"/>
     <div v-if="activeFinding" class="active-finding" style="font-size:12px;padding:5px 0;color:#425b70">已恢复分析：{{activeFinding.finding.title}} · 全期分析<button class="link" @click="findingsOpen=true">查看分析依据 ↗</button><button class="inline" aria-label="移除当前分析说明" @click="activeFinding=undefined">×</button></div>
@@ -119,7 +123,7 @@ onMounted(async()=>{try{entities.value=await get<Entity[]>('entities')}catch(e){
       <button class="link" @click="qualityOpen=!qualityOpen">数据质量 {{qualityOpen?'收起':'检查'}} ↗</button>
     </section>
     <div v-else-if="busy" class="loading">正在读取官方数据…</div>
-    <div v-show="workspace!=='case'" class="analysis-grid" :class="[workspace,{'reader-collapsed':readerCollapsed}]" :inert="!scopeReady" :aria-busy="!scopeReady">
+    <div v-show="workspace!=='case'&&workspace!=='lab'" class="analysis-grid" :class="[workspace,{'reader-collapsed':readerCollapsed}]" :inert="!scopeReady" :aria-busy="!scopeReady">
       <div class="analysis-canvas">
         <nav class="view-switcher" aria-label="图表视图">
           <button :aria-pressed="focus===''" @click="switchView('')" data-testid="view-overview">全部视图</button>

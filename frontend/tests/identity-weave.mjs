@@ -1,0 +1,57 @@
+import {chromium} from 'playwright'
+import assert from 'node:assert/strict'
+import {readFile,mkdir} from 'node:fs/promises'
+const app=await readFile('src/App.vue','utf8')
+assert.equal(app.match(/data-testid="workspace-lab"/g)?.length,1,'single navigation entry')
+const base=process.env.MC3_BASE_URL||'http://127.0.0.1:8000'
+const out='../work/lab-review'
+await mkdir(out,{recursive:true})
+const browser=await chromium.launch({channel:'msedge',headless:true})
+const page=await browser.newPage({viewport:{width:1366,height:768}})
+const errors=[];page.on('pageerror',e=>errors.push(e.message))
+const lab=page.locator('.mc3-lab')
+const click=name=>lab.getByRole('button',{name,exact:true}).click()
+const enter=async()=>{await page.goto(base);await page.getByTestId('workspace-lab').click();await lab.locator('.weave-node').first().waitFor()}
+const shot=async name=>{await page.screenshot({path:`${out}/${name}.png`,animations:'disabled'});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll('.lab-main,.mc3-lab aside')].every(e=>e.scrollWidth<=e.clientWidth+1)))}
+const count=async n=>assert.equal(await lab.getByTestId('connection-count').innerText(),`${n} / 3`)
+try{
+  await enter();await count(0)
+  const sam='Sam ↔ The Intern',kelly='Kelly ↔ The Lookout'
+  await click(sam);await count(2);await click(sam);await click(kelly);await count(1);await click(sam);await count(3)
+  await lab.getByRole('button',{name:'通信 443',exact:true}).click();await shot('weave')
+  await click('收藏');await lab.locator('textarea').fill('核对照片');await click('保存快照');await enter();await click('恢复');await count(3)
+  assert.equal(await lab.locator('textarea').inputValue(),'核对照片')
+  const dl=page.waitForEvent('download');await click('导出引文');const result=JSON.parse(await readFile(await (await dl).path(),'utf8'))
+  assert.equal(result.scenario.result.connected,3);assert.equal(result.citations.length,4)
+  await lab.getByLabel('对话案例').selectOption('4');await click('Liam Thorne ↔ The Middleman');await click('#519')
+  assert.match(await lab.locator('article').innerText(),/Mrs. Money here/)
+  await lab.getByLabel('对话案例').selectOption('5');await click('Elise ↔ Mrs. Money');await click('Elise ↔ The Accountant')
+  assert.equal(await lab.getByRole('button',{name:'Elise ↔ Mrs. Money',exact:true}).first().getAttribute('aria-pressed'),'false')
+  await click('信息接力');await lab.getByLabel('接力检索').fill('#442');await lab.locator('.lead').first().click();assert.equal(await lab.locator('article').count(),2);await shot('relay')
+  await lab.getByLabel('排序方法').selectOption('仅时间');assert.match(await lab.locator('.lead').first().innerText(),/\+2 分钟/)
+  await click('行动双时轴');assert.match(await lab.locator('article').first().innerText(),/Nadia Conti/);assert.equal(await lab.locator('button.time-row').count(),26);await lab.locator('button.time-row').filter({hasText:'#529'}).click();await shot('clock')
+  await lab.getByLabel('时轴主体').selectOption('Mako');assert.match(await lab.locator('article').first().innerText(),/Mako/)
+  await click('群体潮汐');await lab.locator('.odd').click();assert.match(await lab.locator('article').innerText(),/Paackland Harbor/);await shot('tides')
+  await lab.locator('button.tide').first().click();await click('检索这组通信');await click('清空条件');await lab.getByLabel('质量线索').selectOption('duplicate_content');assert.equal(await lab.locator('.record').count(),8)
+  await lab.locator('.record').first().click();await lab.locator('article .warning button').first().click();assert.equal(await lab.locator('article').count(),2);await shot('search')
+  await click('清空条件');await lab.getByLabel('检索证据').fill('#CR-7844');assert.equal(await lab.getByTestId('query-count').innerText(),'19 条')
+  await lab.getByLabel('检索证据').fill('constructor');assert.equal(await lab.getByTestId('query-count').innerText(),'0 条')
+  await lab.getByLabel('检索证据').fill('Nadia 西南');assert.ok(await lab.locator('.record').count()>=2)
+  assert.match(await lab.locator('article').first().innerText(),/southwest/i)
+  await lab.getByLabel('调查助手提问').fill('Nadia 为什么转移西南设备？');await click('查找依据')
+  await lab.locator('.answer').first().getByRole('button',{name:'#795',exact:true}).click()
+  assert.match(await lab.locator('article').first().innerText(),/Redirect all remaining operations/)
+  await page.setViewportSize({width:390,height:844});await shot('narrow')
+  await lab.getByLabel('检索证据').fill('#378');assert.match(await lab.locator('article').first().innerText(),/Paackland Harbor/)
+  await page.setViewportSize({width:1920,height:1080});await click('恢复');await shot('large')
+  await click('证据检索');await click('清空条件')
+  await lab.getByLabel('检索证据').fill('zero-evidence-demo');await click('保存快照');await click('清空条件');await click('恢复')
+  assert.equal(await lab.getByTestId('query-count').innerText(),'0 条');await click('身份编织');await click('证据检索');assert.equal(await lab.locator('article').count(),0,'无匹配时清空旧证据');await click('清空条件')
+  await click('四题研判');await click('3　化名如何改变信息路径');await shot('briefs')
+  assert.match(await lab.locator('table').innerText(),/Samantha Blake/)
+  await click('#795');await lab.getByLabel('复核 #795').selectOption('待补证')
+  await click('保存快照');await enter();await click('恢复');assert.equal(await lab.getByLabel('复核 #795').inputValue(),'待补证')
+  await click('身份编织');await lab.getByRole('button',{name:'通信 443',exact:true}).click()
+  await click('#443 ↗');await page.locator('.evidence-panel').getByText('Event_Communication_443',{exact:true}).first().waitFor();assert.deepEqual(errors,[])
+  console.log('PASS investigation: 6 views, conflict, exclusive mappings, persistence, citations, evidence')
+}finally{await browser.close()}

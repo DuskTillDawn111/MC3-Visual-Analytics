@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 348" width="960" height="348" role="img"><title>02    群内通信的主主题分布（条）</title>
+<rect width="100%" height="100%" rx="10" fill="#f5f8fc"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<text x="26" y="39" font-size="22" font-weight="600" fill="#142f4d" text-anchor="start">02    群内通信的主主题分布（条）</text>
+<text x="276" y="83" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">旅游与船只</text>
+<text x="383" y="83" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">设备与支付</text>
+<text x="490" y="83" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">会面与协调</text>
+<text x="597" y="83" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">安保与队伍</text>
+<text x="704" y="83" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">环境与封闭</text>
+<text x="811" y="83" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">许可与审批</text>
+<text x="902" y="83" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">合计</text>
+<text x="26" y="123" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">Mako 与运输团队</text>
+<rect x="225" y="96" width="102" height="44" rx="2" fill="#2864a9" opacity="0.0749171270718232"/>
+<text x="276" y="124" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">3</text>
+<rect x="332" y="96" width="102" height="44" rx="2" fill="#2864a9" opacity="0.2141436464088398"/>
+<text x="383" y="124" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">31</text>
+<rect x="439" y="96" width="102" height="44" rx="2" fill="#2864a9" opacity="0.18928176795580112"/>
+<text x="490" y="124" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">26</text>
+<rect x="546" y="96" width="102" height="44" rx="2" fill="#007d74" opacity="1"/>
+<text x="597" y="124" font-size="18" font-weight="600" fill="white" text-anchor="middle">74</text>
+<rect x="653" y="96" width="102" height="44" rx="2" fill="#2864a9" opacity="0.0898342541436464"/>
+<text x="704" y="124" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">6</text>
+<rect x="760" y="96" width="102" height="44" rx="2" fill="#2864a9" opacity="0.2638674033149171"/>
+<text x="811" y="124" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">41</text>
+<text x="902" y="124" font-size="18" font-weight="600" fill="#142f4d" text-anchor="middle">181</text>
+<text x="26" y="172" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">议会与保护组织</text>
+<rect x="225" y="145" width="102" height="44" rx="2" fill="#2864a9" opacity="0.29653846153846153"/>
+<text x="276" y="173" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">41</text>
+<rect x="332" y="145" width="102" height="44" rx="2" fill="#2864a9" opacity="0.10038461538461538"/>
+<text x="383" y="173" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">7</text>
+<rect x="439" y="145" width="102" height="44" rx="2" fill="#2864a9" opacity="0.14653846153846153"/>
+<text x="490" y="173" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">15</text>
+<rect x="546" y="145" width="102" height="44" rx="2" fill="#2864a9" opacity="0.08884615384615385"/>
+<text x="597" y="173" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">5</text>
+<rect x="653" y="145" width="102" height="44" rx="2" fill="#007d74" opacity="1"/>
+<text x="704" y="173" font-size="18" font-weight="600" fill="white" text-anchor="middle">67</text>
+<rect x="760" y="145" width="102" height="44" rx="2" fill="#2864a9" opacity="0.18115384615384617"/>
+<text x="811" y="173" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">21</text>
+<text x="902" y="173" font-size="18" font-weight="600" fill="#142f4d" text-anchor="middle">156</text>
+<text x="26" y="221" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">Mrs. Money 与联络人</text>
+<rect x="225" y="194" width="102" height="44" rx="2" fill="#2864a9" opacity="0.0802247191011236"/>
+<text x="276" y="222" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">2</text>
+<rect x="332" y="194" width="102" height="44" rx="2" fill="#2864a9" opacity="0.15101123595505617"/>
+<text x="383" y="222" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">9</text>
+<rect x="439" y="194" width="102" height="44" rx="2" fill="#007d74" opacity="1"/>
+<text x="490" y="222" font-size="18" font-weight="600" fill="white" text-anchor="middle">65</text>
+<rect x="546" y="194" width="102" height="44" rx="2" fill="#2864a9" opacity="0.09033707865168539"/>
+<text x="597" y="222" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">3</text>
+<rect x="653" y="194" width="102" height="44" rx="2" fill="#2864a9" opacity="0.09033707865168539"/>
+<text x="704" y="222" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">3</text>
+<rect x="760" y="194" width="102" height="44" rx="2" fill="#2864a9" opacity="0.13078651685393258"/>
+<text x="811" y="222" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">7</text>
+<text x="902" y="222" font-size="18" font-weight="600" fill="#142f4d" text-anchor="middle">89</text>
+<text x="26" y="270" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">Clepper 与 Miranda</text>
+<rect x="225" y="243" width="102" height="44" rx="2" fill="#2864a9" opacity="0.13105263157894737"/>
+<text x="276" y="271" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">3</text>
+<rect x="332" y="243" width="102" height="44" rx="2" fill="#2864a9" opacity="0.08368421052631579"/>
+<text x="383" y="271" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">1</text>
+<rect x="439" y="243" width="102" height="44" rx="2" fill="#2864a9" opacity="0.20210526315789473"/>
+<text x="490" y="271" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">6</text>
+<rect x="546" y="243" width="102" height="44" rx="2" fill="#2864a9" opacity="0.15473684210526317"/>
+<text x="597" y="271" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">4</text>
+<rect x="653" y="243" width="102" height="44" rx="2" fill="#007d74" opacity="1"/>
+<text x="704" y="271" font-size="18" font-weight="600" fill="white" text-anchor="middle">23</text>
+<rect x="760" y="243" width="102" height="44" rx="2" fill="#2864a9" opacity="0.08368421052631579"/>
+<text x="811" y="271" font-size="18" font-weight="400" fill="#142f4d" text-anchor="middle">1</text>
+<text x="902" y="271" font-size="18" font-weight="600" fill="#142f4d" text-anchor="middle">38</text>
+<text x="26" y="324" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">绿色标出各群最高频主题，蓝色深浅表示群内占比。跨群通信单列：120 条。</text>
+</g></svg>

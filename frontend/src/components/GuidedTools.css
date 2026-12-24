@@ -1,0 +1,77 @@
+/* The investigation tools share the colours and type of the constellation. */
+html:has(.guided-lab){color-scheme:dark;background:#0d1320}
+#app>.guided-lab{
+  --ink:#faf1dc;--muted:#a9b9d0;--border:#2b374a;--teal:#94e2d9;--gold:#ffdc96;--selected:#253449;--blue:#a7c9ed;
+  --serif:Baskerville,"Noto Serif SC","Songti SC",Georgia,SimSun,serif;
+  height:100dvh;background:#0d1320;color:#d7e1f0;font-size:15px;overflow:auto;
+  scrollbar-color:#475770 transparent;scrollbar-width:thin
+}
+.guided-lab *{scrollbar-color:#475770 transparent;scrollbar-width:thin}
+.guided-lab>.lab-body{grid-template-columns:minmax(0,1fr) clamp(350px,28vw,540px)}
+.guided-lab .lab-main{padding:clamp(18px,2.4vw,50px);background:radial-gradient(ellipse at 45% 0,#162137,transparent 76%)}
+.guided-lab>.lab-body>aside{padding:24px clamp(16px,1.8vw,40px);background:#111a2a}
+.guided-lab .lab-body h3,.guided-lab .lab-canvas b{font:600 19px/1.5 var(--serif);color:var(--ink)}
+.guided-lab .lab-body button,.guided-lab input,.guided-lab select,.guided-lab textarea,.guided-lab .hyp-rail button{
+ color:#d8e2f2;border-color:#39485e;background:#151f31;border-radius:4px;padding:6px 11px
+}
+.guided-lab .lab-body button:hover,.guided-lab .lab-body button[aria-pressed=true],.guided-lab .hyp-rail button:is(:hover,[aria-pressed=true]){
+ color:var(--gold);background:#ffda9510;border-color:#ac9263
+}
+.guided-lab .lab-body .primary-action{color:var(--gold);border-color:#907b54}
+.guided-lab .lab-body .lab-row input[type=range]{accent-color:var(--gold)}
+.guided-lab .lab-body :is(.sea,summary,.clues span,.lab-canvas b span){color:var(--teal)}
+.guided-lab .lab-body :is(.lab-columns p,article p[lang],.lab-table th){color:#d9e2ef}
+.guided-lab .lab-body :is(.lab-canvas .lab-row,article .lab-row:first-child,.record span:last-child){color:var(--muted)}
+.guided-lab .lab-body .warning{color:var(--gold)}
+.guided-lab .lab-body article{border-color:var(--border);padding-bottom:16px;margin:18px 0}
+.guided-lab .lab-body article .lab-row:first-child{margin-bottom:15px}
+.guided-lab .lab-body article p[lang]{line-height:1.8;font-size:16px}
+.guided-lab .lab-body .clues span,.guided-lab .lab-body .time-head,.guided-lab .time-head .axis span{background:#1b2b40}
+.guided-lab .lab-body button:is(.record,.lead,.time-row){background:transparent;border:none;border-bottom:1px solid var(--border);border-radius:0;padding:11px 10px;font-size:14px}
+.guided-lab .lab-body button:is(.record,.lead,.time-row):is(:hover,[aria-pressed=true]){background:#293548;color:var(--gold)}
+.guided-lab .axis{background:repeating-linear-gradient(to right,#364458 0 1px,transparent 1px 25%);border-color:#364458}
+.guided-lab .axis i{background:var(--gold)}.guided-lab .axis i.mentioned,.guided-lab .lead em{background:var(--teal)}
+.guided-lab .lab-body td button{padding:6px 2px;background:#1c293c;color:#d9e5f5;border:0}
+.guided-lab .lab-body td button.tide{background:color-mix(in srgb,#31847f calc(var(--intensity)*100%),#172337);color:#f4fbff}
+.guided-lab .lab-body td button.odd{background:#604b34;color:var(--gold)}
+.guided-lab .lab-body td button:hover{outline:1px solid var(--gold)}
+.guided-lab .lab-canvas{background:#111d31;border-radius:3px;border-color:#364860}
+.guided-lab .lab-canvas path[stroke="#bdcfe4"]{stroke:#384860}
+.guided-lab .lab-canvas path[stroke="#007766"]{stroke:var(--teal)}
+.guided-lab .weave-node{color:#b2cded}.guided-lab .weave-node.picked{color:var(--gold)}
+.guided-lab .weave-node:is(.picked,:hover) rect{fill:#3a506c;fill-opacity:.45}
+.guided-lab .weave-node circle{fill:#121c2e}
+#app>.guided-lab .anomaly-view{margin-top:20px;padding:18px 0}
+#app>.guided-lab .anomaly-list button{background:#19263a;border-color:#3a485c;color:#cad8e9;font-size:13px}
+#app>.guided-lab .anomaly-list button:is(:hover,:focus){background:#2b374b;border-color:var(--gold)}
+#app>.guided-lab .anomaly-list button b{color:var(--ink)}
+#app>.guided-lab .anomaly-view .anomaly-source button{color:var(--teal)}
+#app>.guided-lab .lab-clock{max-height:calc(100dvh - 186px)}
+#app>.guided-lab .lab-clock .time-head{position:sticky;top:0;z-index:1}
+#app>.guided-lab .anomaly-header span:last-child{font:600 19px var(--serif);color:var(--ink)}
+#app>.guided-lab .anomaly-explanation{font-size:14px}
+#app>.guided-lab .anomaly-view :is(.score,.feature b){color:var(--gold)}
+.guided-lab .baseline-plot text{fill:var(--muted)}
+#app>.guided-lab .hypothesis{min-height:100%;color:var(--ink)}
+#app>.guided-lab .hypothesis>.hyp-rail,.guided-lab .hypothesis .hyp-pair article{background:#121b2b;border-color:var(--border)}
+#app>.guided-lab .hyp-body{background:#0e1523}
+#app>.guided-lab .hyp-canvas{background:radial-gradient(ellipse at 50% 40%,#1c2a41,#101829);border-color:var(--border)}
+#app>.guided-lab .hypothesis :is(h1,h2,h3){color:var(--ink);font-family:var(--serif)}
+#app>.guided-lab .hypothesis :is(p,header strong,.hyp-trend strong){color:#d9e3f2}
+#app>.guided-lab .hypothesis :is(legend,.hyp-week-key,.hyp-trend>div,article header){color:var(--muted)}
+#app>.guided-lab .hyp-trends{border-color:var(--border)}
+#app>.guided-lab .hyp-rail button[aria-pressed=true] i{border-color:var(--gold)}
+#app>.guided-lab .hyp-rail button{color:#cbd8ec;background:transparent;border-color:transparent}
+#app>.guided-lab .hyp-rail button:is(:hover,[aria-pressed=true]){background:#292b31;color:var(--gold);border-color:#77644a}
+#app>.guided-lab .hypothesis svg :is(.hyp-subject,.hyp-peer){fill:var(--ink)}
+#app>.guided-lab .hypothesis .hyp-link rect,.guided-lab .hyp-scroll svg>rect{fill:#17243a;stroke:#617894}
+#app>.guided-lab .hypothesis .hyp-link text,.guided-lab .hyp-scroll .hyp-tag{fill:var(--gold)}
+#app>.guided-lab .hyp-scroll path[stroke="#376593"]{stroke:#a0d6df}
+#app>.guided-lab .hyp-scroll path[stroke="#7557a0"]{stroke:#ccafea}
+#app>.guided-lab .hyp-trend rect{fill:var(--teal)}.guided-lab .hyp-trend:last-child rect{fill:var(--gold)}
+@media(max-width:900px){
+ .guided-lab>.lab-body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,3fr) minmax(0,2fr)}
+ .guided-lab .lab-main,.guided-lab>.lab-body>aside{padding:14px}
+ .guided-lab .lab-body article p[lang]{font-size:14px}
+ .guided-lab .lab-body button.lead{grid-template-columns:minmax(86px,1fr) 2fr;overflow-wrap:anywhere}
+}

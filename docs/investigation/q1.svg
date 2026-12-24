@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 306" width="960" height="306" role="img"><title>01    每日首报时刻与接收方</title>
+<rect width="100%" height="100%" rx="10" fill="#f5f8fc"/>
+<g font-family="Segoe UI, Microsoft YaHei, sans-serif">
+<text x="26" y="39" font-size="22" font-weight="600" fill="#142f4d" text-anchor="start">01    每日首报时刻与接收方</text>
+<text x="80" y="224.0" font-size="16" font-weight="400" fill="#142f4d" text-anchor="end">08:00</text>
+<rect x="93" y="219.0" width="842" height="1" rx="2" fill="#c9d8e9" opacity="1"/>
+<text x="80" y="177.5" font-size="16" font-weight="400" fill="#142f4d" text-anchor="end">08:30</text>
+<rect x="93" y="172.5" width="842" height="1" rx="2" fill="#c9d8e9" opacity="1"/>
+<text x="80" y="131.0" font-size="16" font-weight="400" fill="#142f4d" text-anchor="end">09:00</text>
+<rect x="93" y="126.0" width="842" height="1" rx="2" fill="#c9d8e9" opacity="1"/>
+<text x="80" y="84.5" font-size="16" font-weight="400" fill="#142f4d" text-anchor="end">09:30</text>
+<rect x="93" y="79.5" width="842" height="1" rx="2" fill="#c9d8e9" opacity="1"/>
+<text x="26" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">10 月</text>
+<rect x="121" y="205.05" width="2" height="13.949999999999989" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="116" y="199.05" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="122" y="192.05" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:09</text>
+<text x="122" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">01</text>
+<rect x="181" y="212.8" width="2" height="6.199999999999989" rx="2" fill="#007d74" opacity="0.55"/>
+<rect x="176" y="206.8" width="12" height="12" rx="2" fill="#007d74" opacity="1"/>
+<text x="182" y="199.8" font-size="14" font-weight="600" fill="#007d74" text-anchor="middle">08:04</text>
+<text x="182" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">02</text>
+<rect x="241" y="212.8" width="2" height="6.199999999999989" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="236" y="206.8" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="242" y="199.8" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:04</text>
+<text x="242" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">03</text>
+<rect x="301" y="214.35" width="2" height="4.650000000000006" rx="2" fill="#007d74" opacity="0.55"/>
+<rect x="296" y="208.35" width="12" height="12" rx="2" fill="#007d74" opacity="1"/>
+<text x="302" y="201.35" font-size="14" font-weight="600" fill="#007d74" text-anchor="middle">08:03</text>
+<text x="302" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">04</text>
+<rect x="361" y="214.35" width="2" height="4.650000000000006" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="356" y="208.35" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="362" y="201.35" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:03</text>
+<text x="362" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">05</text>
+<rect x="421" y="87.25" width="2" height="131.75" rx="2" fill="#ac501b" opacity="0.55"/>
+<rect x="416" y="81.25" width="12" height="12" rx="2" fill="#ac501b" opacity="1"/>
+<text x="422" y="74.25" font-size="14" font-weight="600" fill="#ac501b" text-anchor="middle">09:25</text>
+<text x="422" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">06</text>
+<rect x="481" y="209.7" width="2" height="9.300000000000011" rx="2" fill="#007d74" opacity="0.55"/>
+<rect x="476" y="203.7" width="12" height="12" rx="2" fill="#007d74" opacity="1"/>
+<text x="482" y="196.7" font-size="14" font-weight="600" fill="#007d74" text-anchor="middle">08:06</text>
+<text x="482" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">07</text>
+<rect x="541" y="203.5" width="2" height="15.5" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="536" y="197.5" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="542" y="190.5" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:10</text>
+<text x="542" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">08</text>
+<rect x="601" y="203.5" width="2" height="15.5" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="596" y="197.5" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="602" y="190.5" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:10</text>
+<text x="602" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">09</text>
+<rect x="661" y="203.5" width="2" height="15.5" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="656" y="197.5" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="662" y="190.5" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:10</text>
+<text x="662" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">10</text>
+<rect x="721" y="214.35" width="2" height="4.650000000000006" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="716" y="208.35" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="722" y="201.35" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:03</text>
+<text x="722" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">11</text>
+<rect x="781" y="214.35" width="2" height="4.650000000000006" rx="2" fill="#007d74" opacity="0.55"/>
+<rect x="776" y="208.35" width="12" height="12" rx="2" fill="#007d74" opacity="1"/>
+<text x="782" y="201.35" font-size="14" font-weight="600" fill="#007d74" text-anchor="middle">08:03</text>
+<text x="782" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">12</text>
+<rect x="841" y="203.5" width="2" height="15.5" rx="2" fill="#007d74" opacity="0.55"/>
+<rect x="836" y="197.5" width="12" height="12" rx="2" fill="#007d74" opacity="1"/>
+<text x="842" y="190.5" font-size="14" font-weight="600" fill="#007d74" text-anchor="middle">08:10</text>
+<text x="842" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">13</text>
+<rect x="901" y="209.7" width="2" height="9.300000000000011" rx="2" fill="#2864a9" opacity="0.55"/>
+<rect x="896" y="203.7" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="902" y="196.7" font-size="14" font-weight="600" fill="#2864a9" text-anchor="middle">08:06</text>
+<text x="902" y="249" font-size="16" font-weight="400" fill="#142f4d" text-anchor="middle">14</text>
+<rect x="98" y="275" width="12" height="12" rx="2" fill="#2864a9" opacity="1"/>
+<text x="119" y="287" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">The Lookout → The Intern</text>
+<rect x="396" y="275" width="12" height="12" rx="2" fill="#007d74" opacity="1"/>
+<text x="417" y="287" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">The Lookout → Sam</text>
+<rect x="655" y="275" width="12" height="12" rx="2" fill="#ac501b" opacity="1"/>
+<text x="676" y="287" font-size="16" font-weight="400" fill="#142f4d" text-anchor="start">Paackland Harbor → Mako</text>
+</g></svg>

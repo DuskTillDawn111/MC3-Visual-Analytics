@@ -1,0 +1,68 @@
+{
+  "scope": "Local loopback; 1 initial + 5 repeated requests; warm server may already cache results.",
+  "measurements": [
+    {
+      "path": "/api/overview",
+      "first_ms": 13.546,
+      "subsequent_median_ms": 1.824,
+      "max_ms": 13.546,
+      "response_bytes": 4758
+    },
+    {
+      "path": "/api/temporal/heatmap",
+      "first_ms": 6.113,
+      "subsequent_median_ms": 6.256,
+      "max_ms": 7.11,
+      "response_bytes": 19504
+    },
+    {
+      "path": "/api/graph",
+      "first_ms": 19.261,
+      "subsequent_median_ms": 5.201,
+      "max_ms": 19.261,
+      "response_bytes": 62024
+    },
+    {
+      "path": "/api/graph?mode=original",
+      "first_ms": 22.676,
+      "subsequent_median_ms": 7.183,
+      "max_ms": 22.676,
+      "response_bytes": 91399
+    },
+    {
+      "path": "/api/aliases?alias=Boss",
+      "first_ms": 139.882,
+      "subsequent_median_ms": 64.15,
+      "max_ms": 139.882,
+      "response_bytes": 74973
+    },
+    {
+      "path": "/api/events/timeline?entity_id=Nadia%20Conti",
+      "first_ms": 3.47,
+      "subsequent_median_ms": 2.363,
+      "max_ms": 3.47,
+      "response_bytes": 8775
+    },
+    {
+      "path": "/api/messages?page_size=20",
+      "first_ms": 2.112,
+      "subsequent_median_ms": 1.408,
+      "max_ms": 2.112,
+      "response_bytes": 8599
+    },
+    {
+      "path": "/api/investigation",
+      "first_ms": 1.362,
+      "subsequent_median_ms": 0.998,
+      "max_ms": 1.362,
+      "response_bytes": 452979
+    },
+    {
+      "path": "/api/conversations?minutes=30",
+      "first_ms": 8.209,
+      "subsequent_median_ms": 6.453,
+      "max_ms": 8.209,
+      "response_bytes": 412689
+    }
+  ]
+}
